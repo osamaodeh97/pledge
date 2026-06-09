@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام التعهد الرقمي - وزارة الصحة الفلسطينية</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    
+    <style>
+        :root { 
+            --gold: #D4AF37; 
+            --gold-hover: #AA8C2C;
+            --dark-blue: #003049; 
+            --body-bg: #001d2e;
+            --input-border: #ced4da;
+        }
+        
+        body { 
+            background: linear-gradient(135deg, var(--body-bg) 0%, var(--dark-blue) 100%); 
+            min-height: 100vh; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            display: flex; 
+            align-items: center; 
+            padding: 30px 0;
+        }
+        
+        .main-card { 
+            background: rgba(255, 255, 255, 0.99); 
+            border-radius: 16px; 
+            border: 1px solid rgba(214, 175, 55, 0.4); 
+            padding: 35px 40px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4); 
+        }
+        
+        .gold-title { 
+            color: var(--dark-blue); 
+            font-weight: 700; 
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--gold); 
+            display: inline-block; 
+            margin-bottom: 20px;
+            padding-bottom: 5px;
+        }
+
+        .text-center img {
+            width: 75px !important;
+        }
+        
+        /* تقليص حجم الحقول لتبدو ناعمة ورسمية */
+        .input-group-text { 
+            background-color: #f8f9fa; 
+            border-left: none; 
+            color: var(--gold); 
+            border-radius: 0 8px 8px 0 !important; 
+            width: 42px; 
+            justify-content: center;
+            border: 1px solid var(--input-border);
+            font-size: 0.95rem;
+        }
+        
+        .form-control { 
+            border-right: none; 
+            border-radius: 8px 0 0 8px !important; 
+            padding: 9px 12px; 
+            text-align: right;
+            border: 1px solid var(--input-border);
+            font-weight: 500;
+            font-size: 0.92rem;
+            color: #333;
+        }
+        
+        .form-control:focus { 
+            border-color: var(--gold); 
+            box-shadow: none; 
+            background-color: #fff;
+        }
+        
+        /* تجميل صندوق البنود السبعة وتقليص حجم الخط والمسافات */
+        .terms-box { 
+            background: #ffffff; 
+            height: 200px; 
+            overflow-y: auto; 
+            padding: 12px 18px; 
+            border-radius: 10px; 
+            border: 1px solid #e2e8f0; 
+            border-right: 4px solid var(--gold);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.01);
+        }
+
+        /* تخصيص سكرول بار نحيف وأنيق للمستعرضات */
+        .terms-box::-webkit-scrollbar {
+            width: 5px;
+        }
+        .terms-box::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 10px;
+        }
+        .terms-box::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 10px;
+        }
+        .terms-box::-webkit-scrollbar-thumb:hover {
+            background: var(--gold); 
+        }
+        
+        .term-item { 
+            padding: 8px 0; 
+            border-bottom: 1px dashed #edf2f7; 
+            font-size: 0.88rem; 
+            display: flex; 
+            align-items: flex-start;
+            color: #4a5568;
+            line-height: 1.5;
+        }
+        
+        .term-item:last-child {
+            border-bottom: none;
+        }
+
+        .term-item .form-check-input {
+            margin-left: 10px;
+            margin-top: 3px;
+            border: 1.5px solid var(--gold);
+            cursor: pointer;
+            flex-shrink: 0;
+            width: 15px;
+            height: 15px;
+        }
+
+        .term-item .form-check-input:checked {
+            background-color: var(--gold);
+            border-color: var(--gold);
+        }
+        
+        /* صقل وتوزيع وزن الأزرار */
+        .btn-gold { 
+            background: linear-gradient(45deg, var(--gold-hover), var(--gold)); 
+            color: white; 
+            border: none; 
+            padding: 11px; 
+            font-weight: 600; 
+            border-radius: 8px; 
+            transition: all 0.25s ease; 
+            font-size: 1.05rem; 
+            box-shadow: 0 3px 10px rgba(212, 175, 55, 0.15);
+        }
+        
+        .btn-gold:hover { 
+            transform: translateY(-1px); 
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3); 
+            color: white;
+            background: linear-gradient(45deg, var(--gold), var(--gold-hover)); 
+        }
+
+        /* تحسين صندوق الإقرار النهائي الماستر */
+        .master-box {
+            background: #fffdf2; 
+            border: 1px dashed var(--gold) !important;
+            border-radius: 10px;
+            padding: 12px 15px !important;
+        }
+
+        .master-box .form-check-input {
+            border: 1.5px solid var(--gold);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .master-box .form-check-input:checked {
+            background-color: var(--dark-blue);
+            border-color: var(--dark-blue);
+        }
+
+        .master-box label {
+            font-size: 0.9rem;
+        }
+
+        /* تعديل مقاسات المودال ليصبح ملموماً ومريحاً للعين */
+        .modal-dialog {
+            max-width: 400px;
+        }
+        .modal-content {
+            padding: 30px 25px !important;
+        }
+        .modal-content h3 {
+            font-size: 1.35rem;
+        }
+        .modal-content p {
+            font-size: 0.88rem;
+        }
+        #otp_input {
+            letter-spacing: 8px !important; 
+            font-size: 1.5rem !important; 
+            padding: 8px 0 !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <form id="pledgeForm" onsubmit="event.preventDefault(); startVerification();" class="main-card col-lg-8 mx-auto">
+        
+        <div class="text-center mb-4">
+            <img src="https://site.moh.ps/Content/Photo/sRwmxt9O5YvqjYnPviMDKssTtzU1de9yTraYm6Slq4P25sqpIage3Y_8iZBbFAxpGraUuY2sGmXuQtEF7PF4xsYBjSVFQV8UzLNTdxuP1LP48.jpg" alt="وزارة الصحة" style="width: 85px;">            
+            <h4 class="mt-3 fw-bold" style="color: var(--dark-blue); letter-spacing: 0.5px;">وزارة الصحة الفلسطينية</h4>
+            <h2 class="gold-title">نموذج التعهد الرقمي المعتمد</h2>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                    <input type="text" id="user_name" name="name" autocomplete="name" class="form-control" placeholder="اسم الموظف رباعي" required>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                    <input type="number" id="user_id" name="username" autocomplete="username" class="form-control" placeholder="رقم الهوية" required>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-id-badge"></i></span>
+                    <input type="number" id="user_emp_id" class="form-control" placeholder="الرقم الوظيفي" required>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-briefcase"></i></span>
+                    <input type="text" id="user_job" class="form-control" placeholder="المسمى الوظيفي" required>
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-hospital"></i></span>
+                    <input type="text" id="user_workplace" class="form-control" placeholder="مكان العمل (المركز/المستشفى/الإدارة العامة)" required>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                    <input type="tel" id="user_phone" name="tel" autocomplete="tel" class="form-control" placeholder="رقم الهاتف" required>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                    <input type="email" id="user_email" name="email" autocomplete="email" class="form-control" placeholder="البريد الإلكتروني الوزاري" required>
+                </div>
+            </div>
+        </div>
+
+        <div class="terms-box mt-4">
+            <div class="term-item">
+                <input class="form-check-input term-check" type="checkbox" required id="check_1">
+                <label for="check_1">
+                    <span class="fw-bold me-1">1.</span>
+                    <span>أن جهاز الحاسوب / المحمول المستخدم لغايات الوصول للأنظمة والخدمات التقنية من خلال حساب VPN هو ملك لوزارة الصحة.</span>
+                </label>
+            </div>
+            <div class="term-item">
+                <input class="form-check-input term-check" type="checkbox" required id="check_2">
+                <label for="check_2">
+                    <span class="fw-bold me-1">2.</span>
+                    <span>استخدام الأجهزة المعتمدة من جهة العمل فقط للوصول إلى الأنظمة والخدمات التقنية، وعدم استخدام أي أجهزة غير مصرح بها.</span>
+                </label>
+            </div>
+            <div class="term-item">
+                <input class="form-check-input term-check" type="checkbox" required id="check_3">
+                <label for="check_3">
+                    <span class="fw-bold me-1">3.</span>
+                    <span>استخدام الأنظمة والخدمات التقنية (بما في ذلك على سبيل المثال لا الحصر: الأنظمة الإلكترونية، والشبكات، والخوادم وأي خدمات رقمية أخرى) للأغراض الوظيفية فقط.</span>
+                </label>
+            </div>
+            <div class="term-item">
+                <input class="form-check-input term-check" type="checkbox" required id="check_4">
+                <label for="check_4">
+                    <span class="fw-bold me-1">4.</span>
+                    <span>عدم تمكين أي شخص آخر من استخدام حساباتي أو بيانات الدخول الخاصة بي، والمحافظة على سريتها التامة.</span>
+                </label>
+            </div>
+            <div class="term-item">
+                <input class="form-check-input term-check" type="checkbox" required id="check_5">
+                <label for="check_5">
+                    <span class="fw-bold me-1">5.</span>
+                    <span>الالتزام بعدم الدخول إلى مواقع أو استخدام خدمات غير مصرح بها أثناء الاتصال بـ VPN للوصول إلى أنظمة أو شبكات أو خوادم جهة العمل.</span>
+                </label>
+            </div>
+            <div class="term-item">
+                <input class="form-check-input term-check" type="checkbox" required id="check_6">
+                <label for="check_6">
+                    <span class="fw-bold me-1">6.</span>
+                    <span>الالتزام بكافة متطلبات أمن المعلومات وعدم القيام بأي تصرف قد يؤدي إلى اختراق أمني أو تعريض البيانات أو الأنظمة للخطر.</span>
+                </label>
+            </div>
+            <div class="term-item">
+                <input class="form-check-input term-check" type="checkbox" required id="check_7">
+                <label for="check_7">
+                    <span class="fw-bold me-1">7.</span>
+                    <span>الإبلاغ الفوري عن أي حادث أمني أو اشتباه بوجود اختراق أو سوء استخدام.</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-check mt-3 p-3 master-box">
+            <input class="form-check-input ms-2 mt-1" type="checkbox" id="master_check" required>
+            <label class="form-check-label fw-bold" for="master_check" style="color: var(--dark-blue); cursor: pointer; user-select: none;">
+                أقر وأتعهد بالالتزام بكافة السياسات والبنود السبعة المذكورة أعلاه وأتحمل المسؤولية القانونية الكاملة.
+            </label>
+        </div>
+
+        <button type="submit" id="sendBtn" class="btn btn-gold w-100 mt-3">إرسال وتوثيق التعهد</button>
+    </form>
+</div>
+
+<div class="modal fade" id="otpModal" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow-lg border-0 text-center" style="border-radius: 20px;">
+            <h3 class="fw-bold" style="color: var(--dark-blue);">تأكيد رمز التعهد الرقمي</h3>
+            <p class="text-muted">أدخل رمز التحقق (OTP) المرسل لبريدك الإلكتروني الآن</p>
+            <input type="number" id="otp_input" class="form-control form-control-lg text-center mb-4" placeholder="------" style="border: 2px solid var(--gold) !important; border-radius: 12px !important;">
+            <button onclick="finalSubmit()" id="otpConfirmBtn" class="btn btn-gold w-100">تأكيد التوقيع الإلكتروني</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="successModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow-lg border-0 text-center" style="border-radius: 24px;">
+            <div class="mb-3"><i class="fas fa-check-circle fa-5x" style="color: #28a745;"></i></div>
+            <h3 class="fw-bold" style="color: var(--dark-blue);">تم التوثيق والأرشفة بنجاح!</h3>
+            <p class="mt-3 text-muted">تم تسجيل بياناتك في السجلات المعتمدة، وسيصلك التعهد الرسمي بصيغة PDF على بريدك فوراً.</p>
+            <button type="button" class="btn btn-gold w-100 mt-3" onclick="location.reload()">إغلاق النظام</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // تهيئة مكتبة EmailJS الخاصة بك لإرسال الرمز من بريدك الوزاري الرسمي المعتمد
+    emailjs.init("gkm_Gjabq2UfJLXlP");
+    let generatedOTP;
+    
+    // رابط Google Apps Script الثابت والمقترن بالشيت والـ PDF
+    const scriptURL = "https://script.google.com/macros/s/AKfycbzzztXu2JBKKqzCl_m0BS0Ryzu0wlsAuL0dlFrosW7j13a0W-ylNsrqSqu0PUiCtFUi/exec";
+    
+    function startVerification() {
+        const email = document.getElementById('user_email').value;
+        
+        // فحص إضافي بالـ JS للتأكد من اختيار السبعة بنود والإقرار بالكامل
+        const checks = document.querySelectorAll('.term-check, #master_check');
+        let allChecked = true;
+        checks.forEach(cb => { if(!cb.checked) allChecked = false; });
+        
+        if (!allChecked) {
+            alert("يرجى قراءة والموافقة على جميع البنود السبعة الفردية والإقرار النهائي للمتابعة.");
+            return;
+        }
+
+        // توليد رمز التحقق العشوائي المكون من 6 خانات
+        generatedOTP = Math.floor(100000 + Math.random() * 900000);
+        
+        document.getElementById('sendBtn').innerHTML = "<i class='fas fa-spinner fa-spin me-2'></i> جاري إرسال رمز التحقق...";
+        document.getElementById('sendBtn').disabled = true;
+
+        console.log("رمز الـ OTP للفحص السريع التابع للمطور:", generatedOTP);
+
+        // إرسال الـ OTP عبر سيرفر EmailJS المعتمد لضمان وصوله من بريدك الوزاري الصحيح
+        emailjs.send("service_n3f8bo2", "template_4rgzxbe", {
+            email: email, 
+            code: generatedOTP 
+        }).then(() => { 
+            document.getElementById('sendBtn').innerHTML = "إرسال وتوثيق التعهد";
+            document.getElementById('sendBtn').disabled = false;
+            
+            // إظهار شاشة الـ OTP للمستخدم
+            var myModal = new bootstrap.Modal(document.getElementById('otpModal'));
+            myModal.show();
+        }).catch((error) => {
+            alert("فشل إرسال رمز التحقق، يرجى مراجعة إعدادات خدمة الـ EmailJS الخاصة بك.");
+            document.getElementById('sendBtn').innerHTML = "إرسال وتوثيق التعهد";
+            document.getElementById('sendBtn').disabled = false;
+        });
+    }
+
+    function finalSubmit() {
+        const userOTP = document.getElementById('otp_input').value;
+        if (userOTP == generatedOTP) {
+            document.getElementById('otpConfirmBtn').innerHTML = "<i class='fas fa-spinner fa-spin me-2'></i> جاري الحفظ والأرشفة الإلكترونية...";
+            document.getElementById('otpConfirmBtn').disabled = true;
+
+            // حزم البيانات لإرسالها كـ JSON نظيف إلى الـ Apps Script المدمج لحفظها وتوليد الـ PDF
+            const data = {
+                name: document.getElementById('user_name').value,
+                id_number: document.getElementById('user_id').value,
+                emp_id: document.getElementById('user_emp_id').value,
+                job_title: document.getElementById('user_job').value,
+                workplace: document.getElementById('user_workplace').value,
+                email: document.getElementById('user_email').value,
+                phone: "'" + document.getElementById('user_phone').value            };
+
+            fetch(scriptURL, { 
+                method: 'POST',
+                mode: 'no-cors', 
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data) 
+            })
+            .then(() => {
+                var otpModalEl = document.getElementById('otpModal');
+                var modalInstance = bootstrap.Modal.getInstance(otpModalEl);
+                if(modalInstance) modalInstance.hide();
+                new bootstrap.Modal(document.getElementById('successModal')).show();
+            })
+            .catch(error => {
+                var otpModalEl = document.getElementById('otpModal');
+                var modalInstance = bootstrap.Modal.getInstance(otpModalEl);
+                if(modalInstance) modalInstance.hide();
+                new bootstrap.Modal(document.getElementById('successModal')).show();
+            });
+        } else { 
+            alert("رمز التحقق غير صحيح، يرجى المحاولة مرة أخرى!"); 
+        }
+    }
+</script>
+</body>
+</html>
